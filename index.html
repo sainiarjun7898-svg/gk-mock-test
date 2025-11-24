@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Arjun GK Mock Test - Purple Pink Theme</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg1: #6D28D9;
+            --bg2: #EC4899;
+            --card: #fff;
+            --muted: #9b9b9b;
+        }
+        *{box-sizing:border-box;font-family:'Poppins',sans-serif}
+        body{
+            margin:0;
+            min-height:100vh;
+            background: linear-gradient(135deg,var(--bg1),var(--bg2));
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:20px;
+            color:#222;
+        }
+        .container{
+            width:100%;
+            max-width:900px;
+            background:transparent;
+        }
+
+        /* Start Screen */
+        .start-card{
+            background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+            border-radius:16px;
+            padding:26px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            color:white;
+            display:flex;
+            gap:20px;
+            align-items:center;
+        }
+        .logo{
+            width:120px;
+            height:120px;
+            border-radius:12px;
+            overflow:hidden;
+            flex-shrink:0;
+            border: 3px solid rgba(255,255,255,0.15);
+            background:#fff;
+        }
+        .logo img{width:100%;height:100%;object-fit:cover;display:block}
+        .start-info{
+            flex:1;
+        }
+        .start-info h1{margin:0 0 8px;font-size:26px}
+        .start-info p{margin:0 0 12px;color:rgba(255,255,255,0.9)}
+
+        .input-row{
+            display:flex;gap:12px;align-items:center;
+        }
+        .input-row input{
+            padding:12px 14px;border-radius:10px;border:none;outline:none;
+            min-width:220px;font-size:16px;
+        }
+        .input-row button{
+            padding:12px 20px;border-radius:10px;border:none;background:#fff;color:var(--bg1);
+            font-weight:700;cursor:pointer;
+        }
+
+        /* Test Card */
+        .card{
+            margin-top:20px;
+            background:var(--card);
+            border-radius:14px;
+            padding:20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            color:#111;
+        }
+        .top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+        .timer{
+            background: linear-gradient(90deg,var(--bg2),var(--bg1));
+            color:white;padding:8px 14px;border-radius:10px;font-weight:700;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+        }
+        .qno{font-weight:700;color:var(--bg1)}
+        .question{font-size:20px;margin:8px 0 16px}
+        .options p{margin:10px 0;padding:10px;border-radius:10px;border:1px solid #eee;cursor:pointer}
+        .options input{margin-right:10px}
+        .options p:hover{background:#f8f8ff}
+        .controls{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+        .controls button{padding:10px 16px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--bg1),var(--bg2));color:white;font-weight:700;cursor:pointer}
+        .small{font-size:14px;color:var(--muted)}
+
+        /* Result */
+        .result-card{
+            text-align:center;padding:30px;border-radius:14px;color:white;
+            background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+        }
+        .score-box{
+            margin:18px auto 10px;
+            width:260px;height:260px;border-radius:50%;background:linear-gradient(135deg,var(--bg2),var(--bg1));
+            display:flex;align-items:center;justify-content:center;flex-direction:column;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+            transform: scale(0.9);
+            transition: transform 800ms cubic-bezier(.2,.9,.3,1);
+        }
+        .score-box.show{transform:scale(1)}
+        .score-box h2{margin:0;font-size:36px;color:white}
+        .score-box p{margin:6px 0 0;color:rgba(255,255,255,0.9)}
+
+        .bar-wrap{width:80%;height:18px;background:rgba(255,255,255,0.12);border-radius:9px;margin:18px auto;overflow:hidden}
+        .bar{height:100%;width:0%;background:linear-gradient(90deg,#fff 0%, rgba(255,255,255,0.85) 40%);border-radius:9px;transition:width 1s ease}
+
+        .result-actions{display:flex;gap:12px;justify-content:center;margin-top:14px}
+        .result-actions button{padding:10px 14px;border-radius:10px;border:none;background:#fff;color:var(--bg1);font-weight:700;cursor:pointer}
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- START SCREEN -->
+    <div id="startScreen" class="start-card">
+        <div class="logo">
+            <!-- Using your uploaded image path as logo -->
+            <img src="/mnt/data/47af50bd-b2d2-4caf-b77f-06aafc9ffe2f.png" alt="logo" onerror="this.style.display='none'">
+        </div>
+        <div class="start-info">
+            <h1>Purple–Pink GK Mock Test</h1>
+            <p>5 minute test • 10 questions • Stylish Purple-Pink theme</p>
+            <div class="input-row">
+                <input id="username" placeholder="Apna naam likho (e.g., Arjun)" />
+                <button onclick="startTest()">Start Test</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEST CARD -->
+    <div id="testCard" class="card" style="display:none">
+        <div class="top-row">
+            <div>
+                <div class="qno" id="qno">Question 1</div>
+                <div class="small" id="usernameDisplay"></div>
+            </div>
+            <div class="timer" id="timerDisplay">05:00</div>
+        </div>
+
+        <div>
+            <div class="question" id="questionText"></div>
+            <div class="options" id="optionsArea"></div>
+
+            <div class="controls">
+                <div class="small" id="progressText">0 / 10</div>
+                <div>
+                    <button onclick="prevQ()" id="prevBtn" style="margin-right:8px;background:#ddd;color:#333">Previous</button>
+                    <button onclick="submitOrNext()" id="nextBtn">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="resultCard" class="card" style="display:none">
+        <div class="result-card">
+            <h2 id="resultTitle">Test Completed</h2>
+
+            <div class="score-box" id="scoreBox">
+                <h2 id="scoreText">0 / 10</h2>
+                <p id="scoreMsg">Result message</p>
+            </div>
+
+            <div class="bar-wrap">
+                <div class="bar" id="scoreBar"></div>
+            </div>
+
+            <div id="finalDetails" style="color:white;margin-top:10px;"></div>
+
+            <!-- ANSWER REVIEW SECTION -->
+            <div id="answerReview" style="margin-top:20px;color:white;"></div>
+
+            <div class="result-actions">
+                <button onclick="downloadPDF()">Download Result (PDF)</button>
+                <button onclick="restart()">Restart Test</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+const questions = [
+    {q:"Q1. भारत की राजधानी क्या है?", opts:["मुंबई","कोलकाता","नई दिल्ली","चेन्नई"], ans:2},
+    {q:"Q2. दुनिया का सबसे बड़ा महासागर कौन सा है?", opts:["Atlantic","Indian","Pacific","Arctic"], ans:2},
+    {q:"Q3. 'माउंट एवरेस्ट' किस देश में है?", opts:["भारत","नेपाल","चीन","भूटान"], ans:1},
+    {q:"Q4. कंप्यूटर का दिमाग किसे कहा जाता है?", opts:["Keyboard","Mouse","CPU","Monitor"], ans:2},
+    {q:"Q5. स्वतंत्र भारत के पहले प्रधानमंत्री कौन थे?", opts:["गांधी जी","डॉ. राजेंद्र प्रसाद","जवाहरलाल नेहरू","सुभाष चंद्र बोस"], ans:2},
+    {q:"Q6. ताजमहल किस नदी के किनारे स्थित है?", opts:["गंगा","यमुना","गोदावरी","नर्मदा"], ans:1},
+    {q:"Q7. लाल ग्रह किसे कहा जाता है?", opts:["शुक्र","मंगल","बुध","शनि"], ans:1},
+    {q:"Q8. मानव शरीर का सबसे बड़ा अंग कौन सा है?", opts:["हृदय","त्वचा","मस्तिष्क","फेफड़े"], ans:1},
+    {q:"Q9. भारत का राष्ट्रीय पशु कौन है?", opts:["हाथी","बाघ","शेर","हिरण"], ans:1},
+    {q:"Q10. कितने दिनों में पृथ्वी सूर्य का एक चक्कर पूरा करती है?", opts:["180 दिन","200 दिन","365 दिन","400 दिन"], ans:2}
+];
+
+let idx = 0;
+let score = 0;
+let selectedAnswers = Array(questions.length).fill(null);
+let timerInterval = null;
+let timeLeft = 300;
+let userName = "Student";
+
+const startScreen = document.getElementById("startScreen");
+const testCard = document.getElementById("testCard");
+const resultCard = document.getElementById("resultCard");
+const qno = document.getElementById("qno");
+const questionText = document.getElementById("questionText");
+const optionsArea = document.getElementById("optionsArea");
+const progressText = document.getElementById("progressText");
+const timerDisplay = document.getElementById("timerDisplay");
+const usernameDisplay = document.getElementById("usernameDisplay");
+const scoreText = document.getElementById("scoreText");
+const scoreMsg = document.getElementById("scoreMsg");
+const scoreBar = document.getElementById("scoreBar");
+const scoreBox = document.getElementById("scoreBox");
+const finalDetails = document.getElementById("finalDetails");
+const answerReview = document.getElementById("answerReview");
+const usernameInput = document.getElementById("username");
+
+function startTest(){
+    const val = usernameInput.value.trim();
+    if(val) userName = val;
+    usernameDisplay.innerText = userName;
+
+    startScreen.style.display = "none";
+    testCard.style.display = "block";
+
+    idx = 0;
+    score = 0;
+    selectedAnswers = Array(questions.length).fill(null);
+
+    loadQuestion();
+    startTimer();
+}
+
+function loadQuestion(){
+    qno.innerText = `Question ${idx+1}`;
+    questionText.innerText = questions[idx].q;
+
+    let html = "";
+    for(let i = 0; i < questions[idx].opts.length; i++){
+        const checked = selectedAnswers[idx] === i ? "checked" : "";
+        html += `
+        <p onclick="chooseOption(${i})">
+            <label><input type="radio" name="opt" value="${i}" ${checked}>
+            ${questions[idx].opts[i]}</label>
+        </p>`;
+    }
+    optionsArea.innerHTML = html;
+    progressText.innerText = `${idx+1} / ${questions.length}`;
+
+    document.getElementById("prevBtn").disabled = (idx===0);
+    document.getElementById("prevBtn").style.opacity = idx===0 ? 0.5 : 1;
+
+    document.getElementById("nextBtn").innerText =
+        (idx===questions.length-1 ? "Submit" : "Next");
+}
+
+function chooseOption(i){
+    const radios = document.getElementsByName("opt");
+    for(let r = 0; r < radios.length; r++){
+        radios[r].checked = (r === i);
+    }
+    selectedAnswers[idx] = i;
+}
+
+function prevQ(){
+    if(idx > 0){
+        idx--;
+        loadQuestion();
+    }
+}
+
+function submitOrNext(){
+    const radios = document.getElementsByName("opt");
+    let chosen = null;
+    for(let r = 0; r < radios.length; r++){
+        if(radios[r].checked) chosen = parseInt(radios[r].value);
+    }
+    selectedAnswers[idx] = chosen;
+
+    if(idx === questions.length - 1){
+        finishTest();
+        return;
+    }
+    idx++;
+    loadQuestion();
+}
+
+function finishTest(){
+    stopTimer();
+
+    score = 0;
+    for(let i = 0; i < questions.length; i++){
+        if(selectedAnswers[i] === questions[i].ans) score++;
+    }
+
+    testCard.style.display = "none";
+    resultCard.style.display = "block";
+
+    scoreText.innerText = `${score} / ${questions.length}`;
+    const percent = Math.round((score / questions.length) * 100);
+    scoreMsg.innerText = percent >= 50 ? "Passed 🎉" : "Keep Practicing 💪";
+    resultTitle.innerText = `${userName}, Test Completed!`;
+
+    setTimeout(() => {
+        scoreBox.classList.add("show");
+        scoreBar.style.width = percent + "%";
+    }, 100);
+
+    finalDetails.innerHTML = 
+        `${userName} • ${percent}% • ${score} of ${questions.length}`;
+
+    // SIMPLE ANSWER REVIEW
+    let reviewHTML = "<h2 style='color:white;margin-top:20px;'>Answer Review</h2>";
+
+    for(let i = 0; i < questions.length; i++){
+        const q = questions[i];
+        const correct = q.opts[q.ans];
+        const student = selectedAnswers[i] !== null ?
+            q.opts[selectedAnswers[i]] : "No Answer";
+
+        const isCorrect = (selectedAnswers[i] === q.ans);
+
+        reviewHTML += `
+        <div style="
+            background: rgba(255,255,255,0.1);
+            padding:12px;
+            border-radius:10px;
+            margin-bottom:10px;
+        ">
+            <b style="color:#fff;">Q${i+1}. ${q.q.replace(/Q\\d+\\.\\s*/, '')}</b><br>
+
+            <span style="color:${isCorrect ? '#00ff00' : '#ff4444'};">
+                Your Answer: ${student} ${isCorrect ? "✔" : "❌"}
+            </span><br>
+
+            <span style="color:#00e6ff;">
+                Correct Answer: ${correct} ✔
+            </span>
+        </div>
+        `;
+    }
+
+    answerReview.innerHTML = reviewHTML;
+}
+
+function startTimer(){
+    timeLeft = 300;
+    updateTimerDisplay();
+
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        if(timeLeft <= 0){
+            clearInterval(timerInterval);
+            finishTest();
+        } else updateTimerDisplay();
+    }, 1000);
+}
+
+function stopTimer(){
+    if(timerInterval) clearInterval(timerInterval);
+}
+
+function updateTimerDisplay(){
+    const m = Math.floor(timeLeft / 60);
+    const s = timeLeft % 60;
+    timerDisplay.innerText =
+        (m<10 ? "0"+m : m) + ":" + (s<10 ? "0"+s : s);
+}
+
+async function downloadPDF(){
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    const percent = Math.round((score/questions.length)*100);
+
+    doc.setFontSize(18);
+    doc.text("GK Mock Test Result", 14, 20);
+    doc.setFontSize(12);
+    doc.text(`Name: ${userName}`, 14, 34);
+    doc.text(`Score: ${score} / ${questions.length} (${percent}%)`, 14, 42);
+
+    doc.text("Answers Review:", 14, 58);
+    let y = 70;
+
+    for(let i = 0; i < questions.length; i++){
+        const q = questions[i];
+        const correct = q.opts[q.ans];
+        const student = selectedAnswers[i] !== null ?
+            q.opts[selectedAnswers[i]] : "No Answer";
+
+        doc.text(`${i+1}. ${q.q}`, 14, y);
+        y += 6;
+        doc.text(`Your Answer: ${student}`, 20, y);
+        y += 6;
+        doc.text(`Correct: ${correct}`, 20, y);
+        y += 10;
+
+        if(y > 270){
+            doc.addPage();
+            y = 20;
+        }
+    }
+
+    doc.save(`${userName}_GK_Result.pdf`);
+}
+
+function restart(){
+    resultCard.style.display = "none";
+    startScreen.style.display = "flex";
+    scoreBar.style.width = "0%";
+    usernameInput.value = userName;
+}
+</script>
+
+</body>
+</html>
